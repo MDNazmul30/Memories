@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memories</title>
+  <meta name="description" content="A warm, non-romantic friendship chronicle with Humayun Ahmed Bangla poetry, timeline, gallery, and ambient audio." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (utility layer) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-cream text-ink antialiased selection:bg-terracotta/20 selection:text-ink">
+
+  <!-- Ambient Floating Layer -->
+  <div id="ambient-layer" class="pointer-events-none fixed inset-0 z-10 overflow-hidden" aria-hidden="true"></div>
+
+<!-- SECTION 1: Editorial Folio Opening Screen -->
+<section
+  id="opening-screen"
+  class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center opening-stage transition-all duration-700"
+  aria-label="Opening Screen"
+>
+  <!-- Subtle atmospheric ambient orbs -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="relative z-10 max-w-md w-full flex flex-col items-center gap-7">
+    <!-- Archival Header Pill -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-ink/10 shadow-sm">
+      <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"></span>
+      <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-ink/75 font-semibold">
+        Friendship Archive &bull; Vol. 01
+      </span>
+    </div>
+
+    <!-- Tactile Cloth-Bound Folio / Notebook -->
+    <button
+      id="envelope-btn"
+      type="button"
+      class="folio-btn group relative w-64 sm:w-72 h-80 focus:outline-none focus-visible:ring-4 focus-visible:ring-terracotta/40 rounded-r-2xl rounded-l-md"
+      aria-label="Open the friendship notebook"
+    >
+      <!-- Back cover & page stack -->
+      <div class="folio-pages" aria-hidden="true"></div>
+
+      <!-- Inner revealed card -->
+      <div class="folio-inner">
+        <span class="text-[10px] uppercase tracking-[0.22em] text-sage-dark font-semibold">A Quiet Note</span>
+        <p class="font-bn text-base sm:text-lg text-ink/90 leading-relaxed mt-2">
+          “বৃষ্টি নামলে পুরোনো আড্ডার কথা মনে পড়ে…”
+        </p>
+        <span class="w-8 h-px bg-terracotta/50 my-3"></span>
+        <span class="text-xs text-ink/60 font-medium">হুমায়ূন আহমেদের ছায়ায়</span>
+      </div>
+
+      <!-- Front cloth-bound cover -->
+      <div class="folio-cover">
+        <div class="folio-spine" aria-hidden="true"></div>
+        <div class="folio-frame">
+          <span class="text-[10px] uppercase tracking-[0.28em] text-gold/90 font-medium">
+            Amader Golpo
+          </span>
+          <h2 class="font-display text-3xl text-white font-semibold tracking-tight leading-tight my-auto">
+            Memories
+          </h2>
+          <div class="flex flex-col items-center gap-1.5">
+            <span class="w-10 h-px bg-gold/60"></span>
+            <span class="font-bn text-xs text-white/80">দুই বন্ধুর গল্প</span>
+          </div>
+        </div>
+        <!-- Elastic band & brass clasp -->
+        <div class="folio-band" aria-hidden="true"></div>
+      </div>
+    </button>
+
+    <!-- Copy & CTA -->
+    <div class="space-y-4">
+      <h1 id="opening-prompt" class="font-display text-2xl sm:text-3xl text-ink font-semibold leading-snug">
+        Someone left a notebook for you.
+      </h1>
+
+      <button
+        id="open-surprise-btn"
+        type="button"
+        class="btn-primary group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-lg"
+      >
+        <i data-lucide="book-open" class="w-4 h-4 transition-transform duration-300 group-hover:-rotate-6"></i>
+        <span>Open the Notebook</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
+      </button>
+    </div>
+  </div>
+</section>
+  <!-- Minimal Floating Navigation -->
+  <header id="main-nav" class="fixed top-4 left-1/2 -translate-x-1/2 z-40 hidden opacity-0 transition-all duration-500 w-[92%] max-w-2xl">
+    <nav class="glass-nav rounded-full px-4 py-2.5 flex items-center justify-between gap-2 shadow-md" aria-label="Primary Navigation">
+      <a href="#welcome" class="font-display font-semibold text-sm sm:text-base text-ink truncate px-2">
+        Amader Golpo
+      </a>
+      <ul class="hidden sm:flex items-center gap-1 text-xs font-medium text-ink/75">
+        <li><a href="#welcome" data-nav="welcome" class="nav-link px-3 py-1.5 rounded-full transition">Home</a></li>
+        <li><a href="#poems" data-nav="poems" class="nav-link px-3 py-1.5 rounded-full transition">Kobita</a></li>
+        <li><a href="#timeline" data-nav="timeline" class="nav-link px-3 py-1.5 rounded-full transition">Timeline</a></li>
+        <li><a href="#gallery" data-nav="gallery" class="nav-link px-3 py-1.5 rounded-full transition">Gallery</a></li>
+        <li><a href="#question" data-nav="question" class="nav-link px-3 py-1.5 rounded-full transition">Adda</a></li>
+        <li><a href="#finale" data-nav="finale" class="nav-link px-3 py-1.5 rounded-full transition">Finale</a></li>
+      </ul>
+      <button id="mobile-menu-btn" type="button" class="sm:hidden p-2 rounded-full hover:bg-black/5" aria-label="Toggle navigation menu" aria-expanded="false">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+    </nav>
+    <div id="mobile-drawer" class="hidden sm:hidden mt-2 glass-nav rounded-2xl p-3 shadow-lg">
+      <div class="flex flex-col gap-1 text-sm font-medium text-ink/85">
+        <a href="#welcome" class="px-3 py-2 rounded-xl hover:bg-black/5">Home</a>
+        <a href="#poems" class="px-3 py-2 rounded-xl hover:bg-black/5">Kobita</a>
+        <a href="#timeline" class="px-3 py-2 rounded-xl hover:bg-black/5">Timeline</a>
+        <a href="#gallery" class="px-3 py-2 rounded-xl hover:bg-black/5">Gallery</a>
+        <a href="#question" class="px-3 py-2 rounded-xl hover:bg-black/5">Adda</a>
+        <a href="#finale" class="px-3 py-2 rounded-xl hover:bg-black/5">Finale</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Experience -->
+  <main id="main-experience" class="relative z-20">
+
+    <!-- SECTION 2: Personalized Welcome Hero -->
+    <section id="welcome" class="min-h-screen flex items-center justify-center px-6 pt-24 pb-16 hero-gradient">
+      <div class="max-w-3xl mx-auto text-center space-y-6">
+        <p id="hero-kicker" class="text-xs sm:text-sm uppercase tracking-[0.25em] text-sage-dark font-semibold">
+          A LITTLE CORNER FOR TWO FRIENDS
+        </p>
+        <h2 id="hero-heading" class="font-display text-4xl sm:text-6xl font-semibold text-ink leading-tight">
+          Some friendships age like old books.
+        </h2>
+        <p id="hero-subtitle" class="text-base sm:text-lg text-ink/75 max-w-2xl mx-auto leading-relaxed">
+          Built for <span id="recipient-inline" class="font-semibold text-terracotta">Friend</span> from <span id="sender-inline" class="font-semibold text-ink">Me</span>.
+        </p>
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto shadow-sm border border-white/70">
+          <p id="typing-message" class="font-bn text-lg sm:text-xl text-ink/90 min-h-[3.5rem] leading-relaxed"></p>
+        </div>
+        <div class="pt-2">
+          <a href="#poems" class="btn-primary inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-md">
+            <span>Let's Begin</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+<!-- SECTION 2.5: Humayun Ahmed Bangla Poems & Lines -->
+<section id="poems" class="literary-section py-24 sm:py-28 px-6 border-y border-ink/10 relative overflow-hidden">
+  <div class="max-w-4xl mx-auto relative z-10">
+    <!-- Section Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-5 border-b border-ink/15">
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-terracotta font-semibold">
+          <span class="w-5 h-px bg-terracotta"></span>
+          Literary Corner
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-semibold text-ink tracking-tight">
+          Humayun Ahmed Lines &amp; Poems
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm text-ink/65 max-w-xs sm:text-right leading-relaxed">
+        Rain, moonlight, and the quiet weight of old friendships.
+      </p>
+    </div>
+
+    <!-- Broadsheet Poem Card -->
+    <article class="literary-sheet relative rounded-[2rem] p-8 sm:p-12 md:p-14">
+      <!-- Corner registration marks (editorial print detail) -->
+      <span class="sheet-mark top-5 left-5" aria-hidden="true"></span>
+      <span class="sheet-mark top-5 right-5 rotate-90" aria-hidden="true"></span>
+      <span class="sheet-mark bottom-5 left-5 -rotate-90" aria-hidden="true"></span>
+      <span class="sheet-mark bottom-5 right-5 rotate-180" aria-hidden="true"></span>
+
+      <!-- Top Meta Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <span
+          id="poem-tag"
+          class="inline-flex items-center gap-2 text-xs font-medium px-4 py-1.5 rounded-full bg-sage/15 text-sage-dark border border-sage/25"
+        >
+          বৃষ্টি ও আড্ডা
+        </span>
+
+        <div class="flex items-center gap-3">
+          <div id="poem-dots" class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="poem-dot active"></span>
+            <span class="poem-dot"></span>
+            <span class="poem-dot"></span>
+            <span class="poem-dot"></span>
+          </div>
+          <span id="poem-counter" class="text-xs font-medium tracking-wider text-ink/55 tabular-nums">
+            1 / 4
+          </span>
+        </div>
+      </div>
+
+      <!-- Poem Body -->
+      <div id="poem-stage" class="relative pl-0 sm:pl-8 transition-all duration-300">
+        <span class="literary-quote-mark" aria-hidden="true">“</span>
+        <blockquote
+          id="poem-bn"
+          class="font-bn text-2xl sm:text-4xl text-ink font-medium leading-[1.65] mb-5"
+        ></blockquote>
+        <p
+          id="poem-en"
+          class="font-display italic text-base sm:text-lg text-ink/70 leading-relaxed max-w-2xl"
+        ></p>
+      </div>
+
+      <!-- Footer & Controls -->
+      <div class="mt-10 pt-6 border-t border-ink/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-gold ring-4 ring-gold/25"></span>
+          <span id="poem-source" class="font-bn text-sm sm:text-base text-ink/75">— হুমায়ূন আহমেদ</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 self-end sm:self-auto">
+          <button
+            id="prev-poem-btn"
+            type="button"
+            class="literary-nav-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-medium text-ink/80"
+            aria-label="Previous poem"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Prev</span>
+          </button>
+          <button
+            id="next-poem-btn"
+            type="button"
+            class="literary-nav-btn literary-nav-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-medium"
+            aria-label="Next poem"
+          >
+            <span class="hidden sm:inline">Next</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+    <!-- SECTION 3: Friendship Memory Timeline -->
+    <section id="timeline" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16 space-y-2">
+          <span class="text-xs uppercase tracking-[0.22em] text-sage-dark font-semibold">Shared Chapters</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-semibold text-ink">Our Memory Timeline</h2>
+          
+        </div>
+
+        <div id="timeline-container" class="relative timeline-line space-y-12"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Photo Gallery & Lightbox -->
+    <section id="gallery" class="py-24 px-6 bg-paper/60 border-t border-ink/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 space-y-2">
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">Snapshots</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-semibold text-ink">Frames Worth Keeping</h2>
+          <p class="text-sm sm:text-base text-ink/70">Click any card to open the full-screen lightbox.</p>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Interactive Friendship Question -->
+    <section id="question" class="py-24 px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 text-center shadow-md border border-ink/10 space-y-6">
+          <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">
+            <i data-lucide="coffee" class="w-4 h-4"></i>
+            <span>Quick Check-In</span>
+          </span>
+          <h2 id="question-title" class="font-display text-3xl sm:text-4xl font-semibold text-ink">
+            Ready for the next cha &amp; adda session?
+          </h2>
+          <p id="question-subtitle" class="text-sm sm:text-base text-ink/75">
+            No pressure, no rush—just good conversation whenever schedules align.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <button id="btn-yes" type="button" class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium shadow">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>Count Me In!</span>
+            </button>
+            <button id="btn-maybe" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium border border-ink/20 bg-white/70 hover:bg-white transition">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              <span>Raincheck for Now</span>
+            </button>
+          </div>
+
+          <div id="question-response" class="hidden pt-4 text-sm sm:text-base font-medium rounded-2xl p-4 bg-sage/15 text-ink"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: Starry Twilight Finale -->
+    <section id="finale" class="relative min-h-screen flex items-center justify-center px-6 py-24 finale-gradient text-white overflow-hidden">
+      <div id="stars-layer" class="pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-2xl mx-auto text-center space-y-7">
+        <p class="text-xs uppercase tracking-[0.28em] text-gold font-semibold">Final Page</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-semibold">Under the Same Sky</h2>
+
+        <div class="w-44 h-44 sm:w-52 sm:h-52 mx-auto rounded-3xl overflow-hidden border border-white/20 shadow-2xl">
+          <img id="finale-image" src="" alt="Friendship finale memory" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+
+        <p id="finale-letter-preview" class="text-base sm:text-lg text-white/85 leading-relaxed min-h-[4rem]"></p>
+
+        <button id="read-last-note-btn" type="button" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gold text-night font-semibold text-sm sm:text-base shadow-lg hover:brightness-105 transition">
+          <i data-lucide="mail-open" class="w-4 h-4"></i>
+          <span>Read My Last Note</span>
+        </button>
+
+        <div id="finale-hidden-note" class="hidden rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 p-6 sm:p-8 space-y-4 text-left sm:text-center">
+          <p id="finale-note-text" class="text-base sm:text-lg text-white/95 leading-relaxed whitespace-pre-line"></p>
+          <p id="finale-signoff" class="font-script text-3xl text-gold pt-2"></p>
+        </div>
+
+        <div class="pt-4">
+          <button id="replay-btn" type="button" class="inline-flex items-center gap-2 text-xs sm:text-sm text-white/75 hover:text-white underline underline-offset-4 transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Replay Experience</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 6: Floating Audio Player -->
+  <aside id="music-player" class="fixed bottom-4 left-4 z-40 hidden glass-player rounded-2xl px-4 py-3 shadow-xl border border-white/30 w-[calc(100%-2rem)] max-w-xs" aria-label="Ambient Music Player">
+    <div class="flex items-center gap-3">
+      <button id="audio-toggle-btn" type="button" class="w-10 h-10 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 hover:opacity-95 transition" aria-label="Play or pause ambient music">
+        <i data-lucide="play" class="w-4 h-4"></i>
+      </button>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-2">
+          <p id="audio-title" class="text-xs font-semibold text-white truncate">Monsoon Adda (Lo-Fi)</p>
+          <div id="visualizer" class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+            <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
+          </div>
+        </div>
+        <input id="audio-progress" type="range" min="0" max="100" value="0" class="w-full accent-gold h-1 mt-1.5 cursor-pointer" aria-label="Track progress" />
+      </div>
+      <button id="audio-mute-btn" type="button" class="p-1.5 text-white/80 hover:text-white" aria-label="Mute or unmute">
+        <i data-lucide="volume-2" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-night/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <button id="lightbox-close" type="button" class="absolute top-5 right-5 p-2.5 rounded-full bg-white/10 text-white hover:bg-white/20 transition" aria-label="Close lightbox">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <button id="lightbox-prev" type="button" class="absolute left-3 sm:left-6 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition" aria-label="Previous photo">
+      <i data-lucide="chevron-left" class="w-5 h-5"></i>
+    </button>
+    <button id="lightbox-next" type="button" class="absolute right-3 sm:right-6 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition" aria-label="Next photo">
+      <i data-lucide="chevron-right" class="w-5 h-5"></i>
+    </button>
+
+    <figure class="max-w-3xl w-full text-center space-y-4">
+      <img id="lightbox-img" src="" alt="" class="max-h-[70vh] mx-auto rounded-2xl shadow-2xl object-contain" />
+      <figcaption class="text-white space-y-1">
+        <p id="lightbox-caption" class="font-display text-lg sm:text-xl"></p>
+        <p id="lightbox-meta" class="text-xs text-white/70"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Scripts (Modular Order) -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
